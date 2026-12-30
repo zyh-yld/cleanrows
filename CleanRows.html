@@ -1,14 +1,49 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; navigate-to blob:"><title>CleanRows • CSV review</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Merge duplicate CSV rows by ID and fill missing values | CleanRows</title>
+<meta name="description" content="Free CSV deduplication tool for Excel exports. Merge rows by ID, fill blank cells and download a conflict report in your browser. Try sample data without signing up.">
+<meta name="referrer" content="no-referrer">
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:5vw;max-width:1080px;background:#f6f5ef;color:#163832;font:16px/1.55 system-ui}header,section{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between}b{font-size:20px}small{color:#52786c}h1{font:normal clamp(38px,6vw,68px)/1.08 Georgia;margin:48px 0 16px}article{padding:26px;background:white;border:1px solid #dddfd7;border-radius:16px;margin:28px 0}button,select{cursor:pointer;border:1px solid #c9d7cf;background:white;color:inherit;padding:12px 16px;border-radius:9px;font:inherit}button:first-child{background:#145643;color:white}button:disabled{opacity:.45}table{border-collapse:collapse;white-space:pre}td,th{padding:10px 20px;text-align:left;border-bottom:1px solid #deded8}th{background:#ecf4ef}#preview{overflow:auto;max-height:350px;margin:18px 0}#msg{font-weight:600}label{display:flex;gap:8px;align-items:center}
+
+a{color:#126049;text-underline-offset:4px}h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:10px 0}
+aside{border-top:1px solid #c8d6cf;margin:32px 0;padding:24px 0}
+figure{margin:12px 0;overflow:auto}table{width:100%}mark{background:#cbf799;color:#123d32;padding:2px 5px}
+#sampleTip{margin:12px 0;color:#226149}.pro{display:inline-block;background:#153e35;color:#efffda;padding:12px 18px;border-radius:10px;text-decoration:none}
+@media(max-width:600px){article{padding:14px}td,th{padding:9px}section{gap:8px}button,select{font-size:14px;padding:10px}h1{margin-top:24px}}
 </style>
-<header><b>◩ CleanRows</b><small>OFFLINE &nbsp; / &nbsp; UTF-8 CSV</small></header>
-<h1>One record per key.</h1>Fill missing cells from duplicates. Keep the first value when records disagree and export conflicts for review. Your data stays in this browser tab.
+<header><b>◩ CleanRows</b><small>FREE &nbsp; / &nbsp; LOCAL PROCESSING</small></header>
+<h1>Merge duplicate CSV rows.</h1>Fill missing cells from duplicates. Keep the first value when records disagree and export conflicts for review. Your data stays in this browser tab.
 <article><section><button id="openCsv">Choose CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden><button id="demo">Try sample</button><label>Match on <select id="key" disabled></select></label></section>
 <p id="msg" role="status">Choose a comma-separated file with a header row, up to 5 MB.</p>
-<div id="preview"></div><section><button id="save" disabled>Download cleaned CSV</button><button id="report" disabled>Download conflicts</button></section></article>
+<div id="sampleTip" hidden>Look at ID 001. The city was filled from the second match. Review the two different plans in the conflict report.</div><div id="preview"></div><section><button id="save" disabled>Download cleaned CSV</button><button id="report" disabled>Download conflicts</button></section></article>
 <small>Keys are trimmed and case-sensitive. Blank keys stay separate. Rows retain input order. Preview shows the first 20 records. Exports prefix formula-like cells with an apostrophe for spreadsheet safety. Import ID columns as text to preserve leading zeros.</small>
+<aside>
+<small>ORDER EXPORTS &nbsp; / &nbsp; WORKED EXAMPLE</small>
+<h2>What if one order has two products?</h2>
+<p>Order 001 contains a mug and a pen. Matching on order ID alone would collapse them into one row. Compare the two keys in this example.</p>
+<section><button id="single" type="button">Order ID only</button><button id="pair" type="button">Order ID + SKU</button></section>
+<figure><table><thead><tr><th>Order</th><th>SKU</th><th>City</th><th>Status</th></tr></thead><tbody>
+<tr><td>001</td><td>Mug</td><td>—</td><td>Pending</td></tr>
+<tr><td>001</td><td>Pen</td><td>—</td><td>Sent</td></tr>
+<tr><td>001</td><td>Mug</td><td>Lyon</td><td>Sent</td></tr>
+</tbody></table></figure>
+<div id="compare" aria-live="polite"></div>
+<p>For a free workaround, add a column in Excel with <code>=A2&amp;"|"&amp;B2</code>, fill it down, export as UTF-8 CSV and match on that column. Choose a separator absent from both fields and leave the key blank if either part is missing.</p>
+<p>Cleaning exports regularly? CleanRows Pro matches two columns directly, lets you keep the first or last non-empty value and lists source rows for conflicts. Includes a sample and an English/Chinese guide.</p>
+<a class="pro" target="_blank" rel="noopener noreferrer" href="https://yldwave.gumroad.com/l/kfkrle?utm_source=github&amp;utm_medium=offline_tool&amp;utm_campaign=order_sku">View CleanRows Pro on Gumroad · $9 ↗</a>
+</aside>
+<details lang="zh"><summary>中文使用说明 · Excel 去重与补空值</summary><p>先点击 Try sample 查看模拟数据。将表格另存为 UTF-8 CSV，选择文件和匹配列，再下载结果及冲突清单。按订单号去重前，请确认一单是否包含多个商品。可先在表格中拼接订单号和商品编码，再按组合列匹配。</p></details>
 <script>
+function example(pair){
+ const out=clean([['Order','City','Status'],[pair?'001 / Mug':'001','','Pending'],[pair?'001 / Pen':'001','','Sent'],[pair?'001 / Mug':'001','Lyon','Sent']],0);
+ const target=document.getElementById('compare');target.replaceChildren();
+ for(const r of out.result.slice(1)){const p=document.createElement('p');p.textContent=r.map(x=>x||'—').join('   ·   ');target.appendChild(p)}
+ const m=document.createElement('mark');m.textContent=pair?'2 items kept. Review the mug’s status.':'1 row. The separate pen line was lost.';target.appendChild(m);
+ for(const id of ['single','pair']){const b=document.getElementById(id),on=(id==='pair')===pair;b.setAttribute('aria-pressed',String(on));b.style.background=on?'#145643':'white';b.style.color=on?'white':'#163832'}
+}
+document.getElementById('single').onclick=()=>example(false);
+document.getElementById('pair').onclick=()=>example(true);
+example(true);
+
 function parseCSV(s){
  s=s.replace(/^\uFEFF/,'');let out=[],row=[],v='',state=0;
  for(let i=0;i<=s.length;i++){
@@ -38,9 +73,9 @@ function render(){data=clean(rows,+el('key').value);let {result,log,fills}=data;
  el('msg').textContent=(rows.length-1)+' input → '+(result.length-1)+' records   ·   '+fills+' cells filled   ·   '+(log.length-1)+' conflicts';
  let table=document.createElement('table');result.slice(0,21).forEach((r,i)=>{let tr=table.insertRow();r.forEach(v=>{let cell=document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell)})});el('preview').replaceChildren(table);el('save').disabled=false;el('report').disabled=log.length===1}
 function load(s){rows=parseCSV(s);el('key').replaceChildren(...rows[0].map((v,i)=>new Option(v,i)));el('key').disabled=false;render()}
-el('openCsv').onclick=()=>el('file').click();el('key').onchange=render;
-el('demo').onclick=()=>load('ID,Customer,City,Plan\n001,Li,,Basic\n002,Sam,London,Pro\n001,Li,Shanghai,Pro\n,Alex,Paris,Basic\n,Tao,Beijing,Pro');
-el('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>5000000)throw Error('Maximum size is 5 MB.');load(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))}catch(err){el('msg').textContent=err.message;el('preview').replaceChildren();el('key').replaceChildren();for(let id of ['save','report','key'])el(id).disabled=true;rows=[];data=null}};
+el('openCsv').onclick=()=>el('file').click();el('key').onchange=()=>{el('sampleTip').hidden=true;render()};
+el('demo').onclick=()=>{el('sampleTip').hidden=false;load('ID,Customer,City,Plan\n001,Li,,Basic\n002,Sam,London,Pro\n001,Li,Shanghai,Pro\n,Alex,Paris,Basic\n,Tao,Beijing,Pro')};
+el('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;el('sampleTip').hidden=true;e.target.value='';try{if(f.size>5000000)throw Error('Maximum size is 5 MB.');load(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))}catch(err){el('msg').textContent=err.message;el('preview').replaceChildren();el('key').replaceChildren();for(let id of ['save','report','key'])el(id).disabled=true;rows=[];data=null}};
 function download(name,r){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(r)],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 el('save').onclick=()=>download('cleaned',data.result);el('report').onclick=()=>download('conflicts',data.log);
 </script></html>
