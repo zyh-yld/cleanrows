@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to merge duplicate rows in Excel without losing data | CleanRows</title><meta name="description" content="Keep different SKUs separate, fill missing cells and catch conflicting statuses. Includes a practice CSV, an Excel formula and expected results."><link rel="canonical" href="https://zyh-yld.github.io/cleanrows/merge-duplicate-rows-excel.html"><meta property="og:title" content="How to merge duplicate rows in Excel without losing data"><meta property="og:type" content="website"><meta property="og:url" content="https://zyh-yld.github.io/cleanrows/merge-duplicate-rows-excel.html"><meta property="og:description" content="Keep different SKUs separate, fill missing cells and catch conflicting statuses. Includes a practice CSV, an Excel formula and expected results."><meta property="og:image" content="https://zyh-yld.github.io/cleanrows/order-example.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:5vw;max-width:1080px;background:#f6f5ef;color:#163832;font:16px/1.55 system-ui}header,section{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between}b{font-size:20px}small{color:#52786c}h1{font:normal clamp(38px,6vw,68px)/1.08 Georgia;margin:48px 0 16px}article{padding:26px;background:white;border:1px solid #dddfd7;border-radius:16px;margin:28px 0}button,select{cursor:pointer;border:1px solid #c9d7cf;background:white;color:inherit;padding:12px 16px;border-radius:9px;font:inherit}button:first-child{background:#145643;color:white}button:disabled{opacity:.45}table{border-collapse:collapse;white-space:pre}td,th{padding:10px 20px;text-align:left;border-bottom:1px solid #deded8}th{background:#ecf4ef}#preview{overflow:auto;max-height:350px;margin:18px 0}#msg{font-weight:600}label{display:flex;gap:8px;align-items:center}
+
+a{color:#126049;text-underline-offset:4px}h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:10px 0}
+aside{border-top:1px solid #c8d6cf;margin:32px 0;padding:24px 0}
+figure{margin:12px 0;overflow:auto}table{width:100%}mark{background:#cbf799;color:#123d32;padding:2px 5px}
+#sampleTip{margin:12px 0;color:#226149}.pro{display:inline-block;background:#153e35;color:#efffda;padding:12px 18px;border-radius:10px;text-decoration:none}
+@media(max-width:600px){article{padding:14px}td,th{padding:9px}section{gap:8px}button,select{font-size:14px;padding:10px}h1{margin-top:24px}}
+body{max-width:920px}code{display:block;overflow:auto;padding:16px;background:white}li{margin-bottom:14px}</style>
+<header><a href="./">◩ CleanRows</a><small>EXCEL / ORDER EXPORTS</small></header>
+<h1>How to merge duplicate rows in Excel without losing data</h1>
+<p>Two rows share an order number. One has a shipping status, the other has the city. Deleting the second row loses that city. Keeping both can double your item count. First decide what makes an item unique.</p>
+<a class="pro" href="orders-example.csv" download>Download the three-row example ↓</a>
+<figure><table><thead><tr><th>Order</th><th>SKU</th><th>City</th><th>Status</th></tr></thead><tbody>
+<tr><td>1001</td><td>Mug</td><td></td><td>Pending</td></tr>
+<tr><td>1001</td><td>Pen</td><td>Paris</td><td>Sent</td></tr>
+<tr><td>1001</td><td>Mug</td><td>Lyon</td><td>Sent</td></tr></tbody></table></figure>
+<h2>1. Give each item a matching key</h2>
+<p>Open a copy in Excel. Name column E <strong>Match</strong>. In E2 enter the formula below and fill it down. This assumes one line per distinct SKU in an order. If repeated SKUs represent separate purchases, use the line item ID instead.</p>
+<code>=IF(OR(A2="",B2=""),"",A2&amp;"|"&amp;B2)</code>
+<p>Use a separator absent from both columns. The two mugs now share <mark>1001|Mug</mark>. The pen has its own key. Incomplete keys stay blank. Import identifiers as text if leading zeros matter.</p>
+<h2>2. Combine the matches</h2>
+<p>Save the sheet as CSV UTF-8 (comma delimited). <a href="./">Open the free CSV cleaner</a>, choose the file, select <strong>Match</strong> and download the cleaned rows and conflict report. The tool processes files up to 5 MB locally in the browser. Keep the original workbook for formulas and formatting.</p>
+<h2>3. Check the one disagreement</h2>
+<p>Expect two rows. The mug gains Lyon and keeps Pending, the first non-empty status. The pen keeps Paris and Sent. The conflict report flags Sent for the mug. Check the shipping record before changing the status. The last row in a file need not be the newest.</p>
+<aside><h2>Do you repeat this export every week?</h2>
+<p>The free workflow above works with a helper column. <a href="https://yldwave.gumroad.com/l/kfkrle?utm_source=github&amp;utm_medium=excel_guide&amp;utm_campaign=order_sku">CleanRows Pro ($9, one time)</a> lets you select Order and SKU directly and choose the first or last non-empty value.</p>
+<a href="./">Try CleanRows free →</a></aside></html>

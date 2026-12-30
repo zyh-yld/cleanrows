@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Merge duplicate CSV rows by ID and fill missing values | CleanRows</title>
 <meta name="description" content="Free CSV deduplication tool for Excel exports. Merge rows by ID, fill blank cells and download a conflict report in your browser. Try sample data without signing up.">
 <meta name="referrer" content="no-referrer">
-<style>
+<link rel="canonical" href="https://zyh-yld.github.io/cleanrows/"><meta property="og:title" content="CleanRows | Merge duplicate CSV rows"><meta property="og:type" content="website"><meta property="og:url" content="https://zyh-yld.github.io/cleanrows/"><meta property="og:description" content="Keep the useful fields from each row. Try a free sample in your browser."><meta property="og:image" content="https://zyh-yld.github.io/cleanrows/order-example.png"><meta name="twitter:card" content="summary_large_image"><style>
 *{box-sizing:border-box}body{margin:0 auto;padding:5vw;max-width:1080px;background:#f6f5ef;color:#163832;font:16px/1.55 system-ui}header,section{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between}b{font-size:20px}small{color:#52786c}h1{font:normal clamp(38px,6vw,68px)/1.08 Georgia;margin:48px 0 16px}article{padding:26px;background:white;border:1px solid #dddfd7;border-radius:16px;margin:28px 0}button,select{cursor:pointer;border:1px solid #c9d7cf;background:white;color:inherit;padding:12px 16px;border-radius:9px;font:inherit}button:first-child{background:#145643;color:white}button:disabled{opacity:.45}table{border-collapse:collapse;white-space:pre}td,th{padding:10px 20px;text-align:left;border-bottom:1px solid #deded8}th{background:#ecf4ef}#preview{overflow:auto;max-height:350px;margin:18px 0}#msg{font-weight:600}label{display:flex;gap:8px;align-items:center}
 
 a{color:#126049;text-underline-offset:4px}h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:10px 0}
@@ -31,7 +31,7 @@ figure{margin:12px 0;overflow:auto}table{width:100%}mark{background:#cbf799;colo
 <p>Cleaning exports regularly? CleanRows Pro matches two columns directly, lets you keep the first or last non-empty value and lists source rows for conflicts. Includes a sample and an English/Chinese guide.</p>
 <a class="pro" target="_blank" rel="noopener noreferrer" href="https://yldwave.gumroad.com/l/kfkrle?utm_source=github&amp;utm_medium=live_demo&amp;utm_campaign=order_sku">View CleanRows Pro on Gumroad · $9 ↗</a>
 </aside>
-<details lang="zh"><summary>中文使用说明 · Excel 去重与补空值</summary><p>先点击 Try sample 查看模拟数据。将表格另存为 UTF-8 CSV，选择文件和匹配列，再下载结果及冲突清单。按订单号去重前，请确认一单是否包含多个商品。可先在表格中拼接订单号和商品编码，再按组合列匹配。</p></details>
+<p><a href="merge-duplicate-rows-excel.html">Excel guide: Merge duplicate rows without losing data →</a></p><details lang="zh"><summary>中文使用说明 · Excel 去重与补空值</summary><p>先点击 Try sample 查看模拟数据。将表格另存为 UTF-8 CSV，选择文件和匹配列，再下载结果及冲突清单。按订单号去重前，请确认一单是否包含多个商品。可先在表格中拼接订单号和商品编码，再按组合列匹配。</p></details>
 <script>
 function example(pair){
  const out=clean([['Order','City','Status'],[pair?'001 / Mug':'001','','Pending'],[pair?'001 / Pen':'001','','Sent'],[pair?'001 / Mug':'001','Lyon','Sent']],0);

@@ -1,0 +1,4 @@
+Order,SKU,City,Status
+1001,Mug,,Pending
+1001,Pen,Paris,Sent
+1001,Mug,Lyon,Sent
