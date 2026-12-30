@@ -1,6 +1,6 @@
-# CleanRows · CSV 去重与冲突检查
+# CleanRows · Merge duplicate CSV rows offline | Excel 表格去重合并
 
-[Download CleanRows.html](https://raw.githubusercontent.com/zyh-yld/cleanrows/main/CleanRows.html) · [Request a custom version / 定制询价](https://github.com/zyh-yld/cleanrows/issues/new?template=custom.md)
+[Free download / 免费下载](https://github.com/zyh-yld/cleanrows/releases/latest) · [Request a custom version / 定制询价](https://github.com/zyh-yld/cleanrows/issues/new?template=custom.md)
 
 Keep one row per customer, product or ticket ID. CleanRows fills empty cells from matching rows and flags conflicting values for you to review. Open the HTML file locally in a browser and select **Try sample**. There is no installation, account or upload.
 
@@ -10,6 +10,17 @@ Keep one row per customer, product or ticket ID. CleanRows fills empty cells fro
 | 001 | Li | Shanghai | Pro |
 
 The merged row keeps **Basic** and fills in **Shanghai**. The separate conflict CSV records **Pro** as the alternative. Rows with blank IDs stay separate.
+
+## Which columns identify a duplicate?
+
+If each order has multiple products, matching by order ID alone can combine different items. For example, keep `A102 / red` and `A102 / blue` separate while merging two rows for `A102 / red`.
+
+- **One key** — Use the free download above for a unique customer ID or ticket number.
+- **Order ID + SKU** — [CleanRows Pro on Gumroad · $9](https://yldwave.gumroad.com/l/kfkrle?utm_source=github&utm_medium=readme&utm_campaign=cleanrows) supports two matching columns, first or last non-empty values, and source row numbers in the conflict report.
+
+**想直接拿到整理好的表格？** [闲鱼 Excel 去重合并服务 · ¥29](https://www.goofish.com/item?id=1110227395943) 按一列匹配，处理一张表、最多 1 万行，交付合并结果和冲突清单。先用虚构样例确认规则，请勿公开客户资料。
+
+**想反复自己处理？** 同一订单含多个商品时，可用 [Pro 离线版](https://yldwave.gumroad.com/l/kfkrle?utm_source=github&utm_medium=readme&utm_campaign=cleanrows) 按订单号和商品编码共同匹配，避免把不同商品合在一起。
 
 ## Custom CSV workflows
 
