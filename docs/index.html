@@ -27,7 +27,9 @@ figure{margin:12px 0;overflow:auto}table{width:100%}mark{background:#cbf799;colo
 <tr><td>001</td><td>Mug</td><td>Lyon</td><td>Sent</td></tr>
 </tbody></table></figure>
 <div id="compare" aria-live="polite"></div>
-<p>For a free workaround, add a column in Excel with <code>=A2&amp;"|"&amp;B2</code>, fill it down, export as UTF-8 CSV and match on that column. Choose a separator absent from both fields and leave the key blank if either part is missing.</p>
+<p>In Excel, if column A contains order IDs and column B contains SKUs, add a column named <strong>Match</strong>. Enter this formula in row 2 and fill it down:</p>
+<div style="overflow:auto;white-space:nowrap;padding:12px;background:white"><code>=IF(OR(A2="",B2=""),"",A2&amp;"|"&amp;B2)</code></div>
+<p>If either field is empty, the key stays blank so those rows remain separate. Clear cells containing only spaces first. Use a separator absent from both fields. Export as UTF-8 CSV and select <strong>Match</strong> as the key.</p>
 <p>Cleaning exports regularly? CleanRows Pro matches two columns directly, lets you keep the first or last non-empty value and lists source rows for conflicts. Includes a sample and an English/Chinese guide.</p>
 <a class="pro" target="_blank" rel="noopener noreferrer" href="https://yldwave.gumroad.com/l/kfkrle?utm_source=github&amp;utm_medium=live_demo&amp;utm_campaign=order_sku">View CleanRows Pro on Gumroad · $9 ↗</a>
 </aside>
